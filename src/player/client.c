@@ -1206,6 +1206,7 @@ SelectSpawnPoint(const edict_t *ent, vec3_t origin, vec3_t angles)
 	   client) use one in 550 units radius. */
 	if (coop->value)
 	{
+		edict_t *coopspot = NULL;
 		int index;
 
 		index = ent->client - game.clients;
@@ -1216,7 +1217,6 @@ SelectSpawnPoint(const edict_t *ent, vec3_t origin, vec3_t angles)
 
 			while (counter < 3)
 			{
-				edict_t *coopspot = NULL;
 				vec3_t d;
 
 				coopspot = G_Find(coopspot, FOFS(classname), "info_player_coop");
